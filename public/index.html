@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K4wards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#1a0711;--card:#270e1b;--line:#441c32;--ink:#ffeef7;--mut:#bd8fa8;--pur:#ff3fa4;--pur2:#e5127f;--dk:#2b081b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(900px 420px at 85% -5%,#72144780,transparent),var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px 18px 60px}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0;padding:10px clamp(14px,3vw,32px);background:#270e1bee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 10px 40px #0008}
+nav .links{display:flex;align-items:center;gap:4px;margin-left:auto}
+nav .logo{display:flex;align-items:center;gap:6px;padding:0;flex:none;font:700 1.2rem "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+nav .logo img{width:34px;height:34px;object-fit:contain;margin:-4px 0}
+nav .logo b{color:var(--pur)}
+nav button{display:flex;align-items:center;gap:8px;padding:11px 20px;border:0;background:transparent;color:var(--mut);border-radius:14px;font:600 .95rem "Space Grotesk",system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+nav button:hover{color:var(--ink)}
+nav button.on{background:linear-gradient(135deg,#e5127f,#ff3fa4);color:#fff}
+@media(max-width:620px){nav button{padding:11px 13px}nav button span{display:none}nav .logo{font-size:1.05rem}}
+.top{position:relative;overflow:hidden;background:radial-gradient(circle at 15% 10%,#e5127f 0,#4a0b2d 50%,#1a0711 100%);border:1px solid #8f2a61;color:var(--ink);border-radius:48px 48px 48px 150px;padding:clamp(24px,5vw,44px);display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;min-height:320px;margin-bottom:18px;box-shadow:0 20px 60px #e5127f33}
+.pill{display:inline-block;border:1px solid var(--pur);color:var(--pur);border-radius:8px;padding:5px 12px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.top h1{font:700 clamp(2.6rem,10vw,5.2rem) "Space Grotesk",system-ui,sans-serif;margin:16px 0 8px;letter-spacing:-.04em;line-height:1;background:linear-gradient(90deg,#fff,#ff9fd3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{margin:0 0 22px;font-size:1.05rem;color:#f2c6de}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:13px 22px;border-radius:12px;border:1px solid #ffffff55;font:600 .95rem "Space Grotesk",system-ui,sans-serif;cursor:pointer;background:transparent;color:var(--ink)}
+.btn.dk{background:var(--pur);border-color:var(--pur);color:var(--dk)}
+.art{width:min(150px,30vw);aspect-ratio:1;border-radius:26px;padding:10px;overflow:hidden;background:linear-gradient(145deg,#ffffff30,#ffffff08);border:1px solid #ffffff30;display:flex;align-items:center;justify-content:center}
+.art img{width:100%;height:100%;object-fit:contain;display:block}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:38px}
+.step{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--pur2);border-radius:14px;padding:20px}
+.step .ic{width:54px;height:54px;overflow:hidden;border-radius:50%;background:#5a1239;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.step h3{margin:0;font:700 1.1rem "Space Grotesk",system-ui,sans-serif}
+.step h3 small{color:var(--pur);font-weight:700;margin-right:8px}
+.step p{margin:0;color:var(--mut);font-size:.9rem}
+h2.sec{font:700 1.7rem "Space Grotesk",system-ui,sans-serif;margin:0 0 16px;letter-spacing:-.01em}
+h1.pg{font:700 clamp(2.4rem,8vw,4rem) "Space Grotesk",system-ui,sans-serif;margin:4px 0;letter-spacing:-.02em;line-height:1.05}
+.sub{color:var(--mut);margin:0 0 22px}
+.hero{display:flex;align-items:center;gap:22px;background:linear-gradient(120deg,#5a1239,var(--card));border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px;flex-wrap:wrap}
+.hero .ph{width:130px;aspect-ratio:2/3;border-radius:16px;flex:none}
+.hero .mid{flex:1;min-width:180px}
+.hero small{color:var(--mut)}
+.hero h2{font:700 clamp(1.6rem,5vw,2.6rem) "Space Grotesk",system-ui,sans-serif;margin:4px 0;line-height:1.1}
+.hero .big{text-align:right;margin-left:auto}
+.big b{display:block;font:700 clamp(3rem,10vw,5.5rem) "Space Grotesk",system-ui,sans-serif;color:var(--pur);line-height:1}
+.big span{color:var(--mut);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:2/3;background:linear-gradient(160deg,#8a1e58,#280a1a);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .ini{font:700 4rem "Space Grotesk",system-ui,sans-serif;color:#ffffff40}
+.badge{position:absolute;top:8px;left:8px;background:#1a0711cc;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font:700 .8rem "Space Grotesk",system-ui,sans-serif;color:var(--pur)}
+.info{padding:12px 12px 12px;text-align:center;display:flex;flex-direction:column;flex:1}
+.name{font:700 1rem "Space Grotesk",system-ui,sans-serif;line-height:1.2;text-align:center;min-height:2.4em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.desc{color:var(--mut);font-size:.8rem;line-height:1.2;margin-top:2px;text-align:center;min-height:2.4em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.info .bar{margin-top:auto}
+.bar{height:5px;background:var(--line);border-radius:4px;margin:10px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pur2),var(--pur))}
+button.vote{width:100%;padding:8px;border-radius:10px;border:1px solid var(--pur);background:transparent;color:var(--pur);font:700 .85rem "Space Grotesk",system-ui,sans-serif;cursor:pointer}
+button.vote.me{background:var(--pur);color:var(--dk)}
+button.del{border:0;background:none;color:var(--mut);cursor:pointer;font-size:.75rem;margin-top:6px;padding:0}
+.admin{background:var(--card);border:1px dashed var(--pur2);border-radius:22px;padding:14px;margin-bottom:20px}
+.admin h3{margin:0 0 8px;font:700 1rem "Space Grotesk",system-ui,sans-serif;color:var(--pur)}
+.admin input[type=text]{width:100%;padding:10px;margin:4px 0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+.admin input[type=file]{margin:6px 0;color:var(--mut);max-width:100%}
+.add{padding:10px 22px;border:0;border-radius:10px;background:var(--pur);color:var(--dk);font:700 .9rem "Space Grotesk",system-ui,sans-serif;cursor:pointer}
+.rt{position:absolute;bottom:8px;right:8px;background:#1a0711cc;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font:700 .8rem "Space Grotesk",system-ui,sans-serif;color:#fbbf24}
+.foot2{text-align:center;color:var(--mut);font-size:.75rem;margin-top:40px}
+.note{text-align:center;color:var(--mut);padding:40px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.tools{display:flex;gap:8px;margin-bottom:22px}
+.ib{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;flex:none}
+.ib.act{border-color:var(--pur);color:var(--pur)}
+input.search{width:100%;padding:12px 14px;margin-bottom:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+.ov{position:fixed;inset:0;background:#000b;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.md{background:var(--card);border:1px solid var(--line);border-radius:20px;width:100%;max-width:440px;max-height:85vh;overflow:auto;padding:24px}
+.mh{display:flex;justify-content:space-between;align-items:center}
+.mh h3{margin:0;font:700 1.7rem "Space Grotesk",system-ui,sans-serif}
+.sec2{font:700 .95rem "Space Grotesk",system-ui,sans-serif;margin:20px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mut);font:inherit;cursor:pointer}
+.chip small{margin-left:6px;opacity:.7}
+.chip.on{background:linear-gradient(135deg,#e5127f,#ff3fa4);color:#fff;border-color:transparent}
+.foot{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
+.btn2{padding:10px 22px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 .9rem "Space Grotesk",system-ui,sans-serif;cursor:pointer}
+.arow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.arow .ph{width:40px;aspect-ratio:2/3;border-radius:8px;flex:none}
+.arow .info{flex:1;padding:0;min-width:0}
+.opt{display:flex;justify-content:space-between;width:100%;padding:15px 18px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--mut);font:inherit;margin-top:8px;cursor:pointer;text-align:left}
+.opt.on{border-color:var(--pur);color:var(--ink);font-weight:600}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.cbtn{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:22px;border-radius:14px;border:1px solid var(--line);border-top:3px solid var(--pur2);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;transition:transform .25s,border-color .25s}
+.cbtn:hover{transform:translateY(-4px);border-color:var(--pur)}
+.cbtn .ic{width:46px;height:46px;border-radius:50%;background:#5a1239;color:var(--pur);display:flex;align-items:center;justify-content:center}
+.cbtn h3{margin:6px 0 0;font:700 1.3rem "Space Grotesk",system-ui,sans-serif}
+.cbtn p{margin:0;color:var(--mut);font-size:.9rem}
+.cbtn .cmeta{margin-top:8px;color:var(--pur);font:700 .9rem "Space Grotesk",system-ui,sans-serif}
+.step .ic img{width:40px;height:40px;object-fit:contain}
+.av{width:24px;height:24px;border-radius:50%;object-fit:cover;flex:none}
+nav button.tw span{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lock{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:15;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--line);background:#1a0711cc;color:var(--mut);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.35;transition:opacity .25s,color .25s,border-color .25s,transform .2s}
+.lock:hover,.lock:focus-visible,.lock.on{opacity:1}
+.lock.on{color:var(--pur);border-color:var(--pur)}
+.lock:hover{transform:scale(1.1)}
+.step .ic.fill{padding:0;background:transparent}
+.step .ic.fill img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+nav .twch{display:inline-flex;align-items:center;gap:7px;margin-left:6px;padding:8px 14px;border-radius:999px;border:1px solid #ff3fa466;color:var(--pur);font:600 .85rem "Space Grotesk",system-ui,sans-serif;text-decoration:none;white-space:nowrap;flex:none;transition:background .25s,color .25s,border-color .25s,transform .2s}
+nav .twch:hover{background:var(--pur);color:var(--dk);border-color:var(--pur);transform:translateY(-1px)}
+.lockph{display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#2a0d1d,#12060d)}
+.lk{width:84px;height:84px;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle at 50% 35%,#3a1128,#1a0711);color:var(--pur);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 10px 30px #0008;transition:transform .2s,box-shadow .3s,border-color .3s}
+.lk:hover{transform:scale(1.07);border-color:var(--pur);box-shadow:0 0 28px #ff3fa455,0 10px 30px #0008}
+.lk svg{width:38px;height:38px}
+.lk.opening svg{animation:unlock .42s ease-in forwards}
+@keyframes unlock{40%{transform:translateY(-4px) rotate(-14deg)}100%{transform:scale(1.7);opacity:0}}
+.shake{animation:shake .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.lockmsg{margin:16px 0 0;text-align:center;color:var(--pur);font:600 .95rem "Space Grotesk",system-ui,sans-serif;min-height:1.4em;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s}
+.lockmsg.show{opacity:1;transform:none}
+@media(max-width:620px){nav .twch span{display:none}nav .twch{padding:8px 10px;margin-left:2px}}
+@media(prefers-reduced-motion:reduce){.shake,.lk.opening svg{animation:none}}
+.step .ic.big img{width:48px;height:48px}
+#leaders .grid{position:relative}
+.bubble{position:absolute;z-index:10;box-sizing:border-box;padding:11px 14px;border-radius:16px;background:var(--pur);color:var(--dk);font:600 .9rem/1.3 "Space Grotesk",system-ui,sans-serif;text-align:center;box-shadow:0 12px 30px #000a;opacity:0;pointer-events:none;transform:translateY(-6px) scale(.96);transform-origin:var(--tx,50%) 0;transition:opacity .25s,transform .25s}
+.bubble.show{opacity:1;transform:none}
+.bubble::before{content:"";position:absolute;top:-7px;left:var(--tx,50%);width:15px;height:15px;background:var(--pur);border-radius:3px;transform:translateX(-50%) rotate(45deg)}
+</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="128x128" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+</head>
+<body>
+<nav id="tabs"></nav>
+<main style="padding-top:26px">
+
+<div id="home">
+ <section class="top">
+  <div>
+   <span class="pill">Votação aberta</span>
+   <h1>K4wards</h1>
+   <p>Vote no pior filme, no pior mod, no pior VIP e muito mais.</p>
+   <div class="btns"><button class="btn dk" id="go">Começar a votar</button><button class="btn" id="seeb">Ver placar</button></div>
+  </div>
+  <div class="art"><img src="/coelho.gif" alt=""></div>
+ </section>
+ <section class="steps">
+  <div class="step"><div class="ic"><img src="/search.png" alt=""></div><div><h3><small>1</small>Você vota</h3><p>Uma categoria por aba, um voto em cada.</p></div></div>
+  <div class="step"><div class="ic big"><img src="/fox.png" alt=""></div><div><h3><small>2</small>Admins indicam</h3><p>Só os administradores adicionam os indicados.</p></div></div>
+  <div class="step"><div class="ic fill"><img src="/rave.gif" alt=""></div><div><h3><small>3</small>O resultado fica aqui</h3><p>O resultado é revelado na live da K4rlla.</p></div></div>
+ </section>
+ <h2 class="sec" id="board">Quem está na frente</h2>
+ <div id="leaders"></div>
+</div>
+
+<div id="cat" hidden>
+ <div class="head"><div><h1 class="pg" id="title"></h1>
+ <p class="sub" id="sub"></p></div><div class="tools" id="tools"></div></div>
+ <div id="sq"></div>
+ <div id="hero"></div>
+ <div id="list"><p class="note">Carregando…</p></div>
+</div>
+<div id="cats" hidden></div>
+<div id="adm" hidden></div>
+<p class="foot2">Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.<br>Dados e imagens de filmes: themoviedb.org</p>
+</main>
+<button id="lock" class="lock" type="button" aria-label="Administração" title="Administração"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></button>
+<script>
+const CATS={movie:{h:"Pior Filme",s:"Vote no pior filme que a comunidade assistiu.",ph:"Nome do filme"},
+mod:{h:"Pior Mod",s:"Quem é o mod que mais deixa a desejar?",ph:"Nome do mod"},
+vip:{h:"Pior VIP",s:"Escolha o VIP que menos brilha.",ph:"Nome do VIP"},
+pet:{h:"Pior Pet",s:"Qual bichinho é a maior bagunça?",ph:"Nome do pet"},
+emote:{h:"Pior Emote",s:"O emote mais sem graça do chat.",ph:"Nome do emote"},
+gay:{h:"Pior Gay",s:"Quem leva o título mais duvidoso?",ph:"Nome"},
+comando:{h:"Pior Comando",s:"O comando do chat que mais atrapalha.",ph:"Nome do comando (ex: !beijo)"},
+traidor:{h:"Pior Traidor",s:"Quem trai com menos estilo?",ph:"Nome do traidor"},
+live:{h:"Pior Live",s:"A live que todo mundo quer esquecer.",ph:"Título ou data da live"},
+engavetado:{h:"Pior Engavetamento",s:"O pior jogo que foi parar na gaveta.",ph:"Nome do jogo"},
+corno:{h:"Pior Corno",s:"Quem leva a coroa de corno do ano?",ph:"Nome do corno"}};
+const NV={admin:["Admin",'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>'],home:["Início",'<path d="M3 11l9-8 9 8v10H3z"/>'],movie:["Filmes",'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 8l3-5h4l-3 5M11 8l3-5h4l-3 5"/>'],mod:["Mods",'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'],vip:["VIPs",'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>'],pet:["Pets",'<circle cx="6" cy="10" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="15" cy="5.5" r="2"/><circle cx="19" cy="10" r="2"/><path d="M12 11c-3 0-6 3.5-6 6 0 2 1.7 3 3.3 3 1 0 1.8-.5 2.7-.5s1.7.5 2.7.5c1.6 0 3.3-1 3.3-3 0-2.5-3-6-6-6z"/>'],emote:["Emotes",'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2.5 4 2.5S16 14 16 14M9 9.5h.01M15 9.5h.01"/>'],gay:["Gays",'<path d="M2 18a10 10 0 0120 0M6 18a6 6 0 0112 0M10 18a2 2 0 014 0"/>'],comando:["Comandos",'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/>'],traidor:["Traidores",'<path d="M20 4c-6 0-11 4-13 9l4 4c5-2 9-7 9-13z"/><path d="M7 13l-4 8 8-4"/>'],live:["Lives",'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 010 8.4M7.8 16.2a6 6 0 010-8.4M19 5a10 10 0 010 14M5 19a10 10 0 010-14"/>'],engavetado:["Engavetados",'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 001 1h12a1 1 0 001-1V9M10 13h4"/>'],corno:["Cornos",'<path d="M4 4c0 7 3 11 8 12M20 4c0 7-3 11-8 12M12 16v5"/>']};
+let isAdmin=false,user=null,tab="home",nominees=[],mine={},pw="",usr="";
+const TWITCH_URL="https://www.twitch.tv/k4rlla";let opened={},lockTimer;
+let vid="";try{vid=localStorage.getItem("k4vid")||"";if(!vid){vid=crypto.randomUUID();localStorage.setItem("k4vid",vid)}}catch(e){vid=vid||("v"+Math.random().toString(36).slice(2)+Date.now().toString(36)+"xxxxxx")}
+const fmt=n=>Number(n).toFixed(1).replace(".",",");
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const safeUrl=u=>typeof u==="string"&&(u.startsWith("/_blob/")||u.startsWith("https://"))?u:"";
+const go=async k=>{if(k==="admin"&&!isAdmin){const u=prompt("Usuário de administrador:");if(!u)return;const p=prompt("Senha:");if(!p)return;if(!(await adm({action:"check"},u,p)))return alert("Usuário ou senha incorretos.");usr=u;pw=p;try{sessionStorage.setItem("k4cred",JSON.stringify([u,p]))}catch(e){}isAdmin=true;load()}tab=k;window.scrollTo(0,0);render()};
+const tally=k=>{const c={};nominees.filter(x=>x.cat===k).forEach(x=>{c[x.id]=Number(x.votes)||0});return c};
+const plural=n=>n+(n===1?" voto":" votos");
+
+function poster(x,badge){const p=el("div","ph");const u=safeUrl(x.img);
+ if(u){const i=document.createElement("img");i.referrerPolicy="no-referrer";i.onerror=()=>i.replaceWith(el("span","ini",(x.name||"?")[0].toUpperCase()));i.src=u;i.alt=x.name;i.loading="lazy";p.append(i)}else p.append(el("span","ini",(x.name||"?")[0].toUpperCase()));
+ if(badge!=null)p.append(el("span","badge",badge));if(x.rating)p.append(el("span","rt","★ "+fmt(x.rating)));return p}
+
+function drawNav(){const t=$("tabs");t.replaceChildren();
+ const lg=el("span","logo");lg.innerHTML='<img src="/vaca.gif" alt=""><span>K4<b>wards</b></span>';t.append(lg);
+ {const a=el("a","twch");a.href=TWITCH_URL;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","Canal da K4rlla na Twitch");a.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2H3v16h5v4l4-4h5l4-4V2z"/><path d="M11 11V7M16 11V7"/></svg><span>Twitch</span>';t.append(a)}
+ const w=el("div","links"),isCat=tab==="cats"||!!CATS[tab];
+ const mk=(p,label,k,on)=>{const b=el("button",on?"on":"");b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg><span>'+label+'</span>';b.onclick=()=>go(k);w.append(b)};
+ {const b=el("button",user?"tw":"tw on");
+  if(user){const im=el("img","av");im.src=user.img||"";im.alt="";b.append(im,el("span",null,user.name));b.title="Sair da conta";
+   b.onclick=async()=>{if(!confirm("Sair da conta da Twitch?"))return;try{await fetch("/api/logout",{method:"POST"})}catch(e){}user=null;mine={};render();load()}}
+  else{b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2H3v16h5v4l4-4h5l4-4V2z"/><path d="M11 11V7M16 11V7"/></svg><span>Entrar com Twitch</span>';b.onclick=()=>{location.href="/api/twitch/login"}}
+  w.append(b)}
+ {const lk=$("lock");if(lk)lk.classList.toggle("on",isAdmin)}
+ mk(NV.home[1],"Início","home",tab==="home");
+ mk('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',"Categorias","cats",isCat);
+ t.append(w)}
+
+function drawCats(){const c=$("cats");c.replaceChildren();
+ c.append(el("h1","pg","Categorias"),el("p","sub","Escolha uma categoria para votar."));
+ const g=el("div","cgrid");
+ for(const k in CATS){const n=nominees.filter(x=>x.cat===k).length;const b=el("button","cbtn");
+  b.innerHTML='<span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+NV[k][1]+'</svg></span>';
+  b.append(el("h3",null,CATS[k].h),el("p",null,CATS[k].s),el("span","cmeta",n+(n===1?" indicado":" indicados")));
+  b.onclick=()=>go(k);g.append(b)}
+ c.append(g)}
+
+const LOCKSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/><circle cx="12" cy="16" r="1" fill="currentColor"/></svg>';
+function tryOpen(k,c,lk){
+ if(isAdmin){lk.classList.add("opening");setTimeout(()=>{opened[k]=true;drawHome()},420);return}
+ c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");
+ const g=c.parentElement;let m=g.querySelector(".bubble");
+ if(!m){m=el("div","bubble","só poderá saber o resultado na live da k4rlla bb");m.setAttribute("role","status");g.append(m)}
+ m.classList.remove("show");void m.offsetWidth;
+ const w=Math.min(250,g.clientWidth-8),cx=c.offsetLeft+c.offsetWidth/2,left=Math.max(4,Math.min(cx-w/2,g.clientWidth-w-4));
+ m.style.width=w+"px";m.style.left=left+"px";m.style.top=(c.offsetTop+c.offsetHeight+12)+"px";m.style.setProperty("--tx",(cx-left)+"px");
+ m.classList.add("show");clearTimeout(lockTimer);lockTimer=setTimeout(()=>m.classList.remove("show"),4500)}
+function drawHome(){const L=$("leaders");L.replaceChildren();const g=el("div","grid");
+ for(const k of Object.keys(CATS)){const items=nominees.filter(x=>x.cat===k),cnt=tally(k);items.sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0));
+  const c=el("div","card");
+  if(isAdmin&&opened[k]){
+   if(!items.length){const p=el("div","ph");p.append(el("span","ini","?"));c.append(p);const i=el("div","info");i.append(el("div","desc",CATS[k].h),el("div","name","Sem indicados ainda"));c.append(i)}
+   else{const x=items[0],n=cnt[x.id]||0;c.append(poster(x,plural(n)));const i=el("div","info");i.append(el("div","desc",CATS[k].h),el("div","name",x.name));c.append(i)}
+  }else{
+   const p=el("div","ph lockph"),lk=el("button","lk");lk.type="button";lk.setAttribute("aria-label","Resultado bloqueado");lk.innerHTML=LOCKSVG;lk.onclick=()=>tryOpen(k,c,lk);p.append(lk);c.append(p);
+   const i=el("div","info");i.append(el("div","desc",CATS[k].h),el("div","name","Resultado secreto"));c.append(i)}
+  const b=el("button","vote","Votar");b.style.cssText="margin:0 12px 12px;width:calc(100% - 24px)";b.onclick=()=>go(k);c.append(b);g.append(c)}
+ L.append(g)}
+
+let admCat="movie",admKey="",sel=null;
+const adm=async(body,u,p)=>{try{const r=await fetch("/api/admin",{method:"POST",headers:{"content-type":"application/json","x-admin-user":u||usr,"x-admin-password":p||pw},body:JSON.stringify(body)});if(r.ok){admErr="";return await r.json()}let j={};try{j=await r.json()}catch(_){}admErr=(j.detail||j.error||("HTTP "+r.status));return false}catch(e){admErr="sem conexão com o servidor";return false}};let admErr="";
+function drawAdm(){const a=$("adm");a.replaceChildren();admKey=admCat+"|"+nominees.map(x=>x.id).join()+isAdmin;if(!isAdmin)return;
+ a.append(el("h1","pg","Administração"),el("p","sub","Só quem tem usuário e senha entra aqui. Adicione e remova os indicados de cada categoria."));
+ {const r=el("div","admin");r.append(el("h3",null,"Resultados na primeira página"),el("p","desc","Tranca de novo todos os cadeados abertos em “Quem está na frente”, sem precisar recarregar a página."));
+  const hb=el("button","add","Esconder os que estão na frente");hb.type="button";hb.style.marginTop="8px";
+  hb.onclick=()=>{const n=Object.keys(opened).length;opened={};drawHome();hb.textContent=n?"✓ Resultados escondidos":"Já estavam escondidos";setTimeout(()=>{hb.textContent="Esconder os que estão na frente"},2200)};
+  r.append(hb);a.append(r)}
+ const w=el("div","chips");w.style.marginBottom="18px";
+ for(const k in CATS){const c=el("button","chip"+(k===admCat?" on":""),CATS[k].h);c.onclick=()=>{admCat=k;drawAdm()};w.append(c)}a.append(w);
+ const c=el("div","admin");c.append(el("h3",null,"Adicionar em "+CATS[admCat].h));
+ const n=el("input");n.type="text";n.placeholder=admCat==="movie"?"Digite o nome do filme…":CATS[admCat].ph;
+ const sg=el("div"),pv=el("div","desc");sel=null;
+ const d=el("input");d.type="text";d.placeholder="Descrição (opcional)";
+ const y=admCat==="movie"?el("input"):null;if(y){y.type="text";y.placeholder="Ano do filme (preenchido sozinho ao escolher)";y.inputMode="numeric"}
+ const im=el("input");im.type="text";im.placeholder="Link da foto: https://… ou prnt.sc/… (opcional)";
+ if(admCat==="movie"){let tm;n.oninput=()=>{sel=null;pv.textContent="";clearTimeout(tm);const q=n.value.trim();sg.replaceChildren();if(q.length<2)return;
+  tm=setTimeout(async()=>{try{const r=await fetch("/api/tmdb?q="+encodeURIComponent(q),{headers:{"x-admin-user":usr,"x-admin-password":pw}});let js=[];if(r.ok){js=await r.json();if(!js.length){sg.replaceChildren(el("div","desc","Nenhum filme encontrado para essa busca."));return}}else{let e={};try{e=await r.json()}catch(_){}sg.replaceChildren(el("div","desc","Erro na busca de filmes: "+(e.detail||e.error||("HTTP "+r.status))));return}sg.replaceChildren();
+   js.forEach(m=>{const row=el("button","arow");row.style.cssText="width:100%;text-align:left;cursor:pointer;color:var(--ink);font:inherit";row.append(poster({name:m.title,img:m.poster}));
+    const i=el("div","info");i.append(el("div","name",m.title),el("div","desc",[m.year,m.rating?"★ "+fmt(m.rating):""].filter(Boolean).join(" · ")));row.append(i);
+    row.onclick=()=>{sel=m;n.value=m.title;y.value=m.year||"";sg.replaceChildren();pv.textContent="Selecionado: "+m.title+(m.year?" ("+m.year+")":"")+(m.rating?" · nota "+fmt(m.rating):"")};sg.append(row)})}catch(e){sg.replaceChildren(el("div","desc","Erro na busca de filmes: sem conexão com o servidor"))}},400)}}
+ const b=el("button","add","Adicionar");
+ b.onclick=async()=>{const name=n.value.trim();if(!name)return;b.disabled=true;b.textContent="Salvando…";
+  const body=sel?{action:"add",cat:admCat,name:sel.title,year:sel.year,img:sel.poster,rating:sel.rating,descr:d.value.trim()||sel.overview}:{action:"add",cat:admCat,name,descr:d.value.trim(),year:y?y.value.trim():"",img:im.value.trim()};
+  const ok=await adm(body);b.disabled=false;b.textContent="Adicionar";if(!ok)return alert("Não foi possível adicionar.\n\nMotivo: "+admErr);await load();drawAdm()};
+ c.append(n,sg,pv,d);if(y)c.append(y);if(!sel)c.append(im);c.append(el("br"),b);a.append(c);
+ const items=nominees.filter(x=>x.cat===admCat);
+ a.append(el("h2","sec","Indicados ("+items.length+")"));
+ if(!items.length)a.append(el("p","note","Nenhum indicado ainda."));
+ for(const x of items){const r=el("div","arow");r.append(poster(x));const i=el("div","info");i.append(el("div","name",x.name));
+  const sb=[x.year,x.desc].filter(Boolean).join(" · ");if(sb)i.append(el("div","desc",sb));r.append(i);
+  const del=el("button","btn2","Remover");del.onclick=async()=>{if(confirm("Remover "+x.name+"?")){await adm({action:"remove",id:x.id});await load();drawAdm()}};r.append(del);a.append(r)}}
+
+function drawCat(){
+ $("title").textContent=CATS[tab].h;$("sub").textContent=CATS[tab].s;drawTools();
+ const items=nominees.filter(x=>x.cat===tab);const h=$("hero"),l=$("list");h.replaceChildren();l.replaceChildren();
+ if(!items.length){l.append(el("p","note","Nenhum indicado ainda."));return}
+ const cnt=tally(tab);const total=Object.values(cnt).reduce((a,b)=>a+b,0);
+ items.sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0));
+ if(isAdmin){const top=items[0],tn=cnt[top.id]||0;
+ const hero=el("div","hero"),mid=el("div","mid"),big=el("div","big");
+ mid.append(el("small",null,tn?"Líder da votação":"Em destaque"),el("h2",null,top.name));
+ if(top.desc)mid.append(el("small",null,top.desc));
+ big.append(el("b",null,String(tn)),el("span",null,tn===1?"voto":"votos"));
+ hero.append(poster(top),mid,big);h.append(hero)}
+ const g=el("div","grid");
+ const list=tab==="movie"?applyFS(items,cnt):items;
+ if(!list.length){const m=el("p","note","Nenhum filme com esses filtros.");m.style.gridColumn="1/-1";g.append(m)}
+ for(const x of list){const c=el("div","card");const n=cnt[x.id]||0;
+  c.append(poster(x,isAdmin?plural(n):null));
+  const i=el("div","info");i.append(el("div","name",x.name));const sb=[x.year,x.desc].filter(Boolean).join(" · ");if(sb)i.append(el("div","desc",sb));
+  const bar=el("div","bar"),p=el("i");p.style.width=(total?n/total*100:0)+"%";bar.append(p);
+  const v=el("button","vote"+(mine[tab]===x.id?" me":""),mine[tab]===x.id?"✓ Seu voto":"Votar");v.onclick=()=>castVote(x.id);
+  isAdmin?i.append(bar,v):i.append(v);
+  c.append(i);g.append(c)}
+ l.append(g)}
+
+let flt={year:"all",votes:"all",q:""},srt="votes_desc",showQ=false;
+const SORTS=[["votes_desc","Mais votados"],["votes_asc","Menos votados"],["new","Adicionado, do mais recente"],["old","Adicionado, do mais antigo"],["year_desc","Ano do filme, do mais novo"],["year_asc","Ano do filme, do mais antigo"],["az","Nome, de A a Z"]];
+const ico=p=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+function applyFS(items,cnt){const v=x=>cnt[x.id]||0,yr=x=>parseInt(x.year)||0;
+ const r=items.filter(x=>(flt.year==="all"||x.year===flt.year)&&(flt.votes==="all"||(flt.votes==="with")===(v(x)>0))&&(!flt.q||(x.name||"").toLowerCase().includes(flt.q.toLowerCase())));
+ const f={votes_desc:(a,b)=>v(b)-v(a),votes_asc:(a,b)=>v(a)-v(b),new:(a,b)=>(b.at||0)-(a.at||0),old:(a,b)=>(a.at||0)-(b.at||0),year_desc:(a,b)=>yr(b)-yr(a),year_asc:(a,b)=>(yr(a)||9999)-(yr(b)||9999),az:(a,b)=>(a.name||"").localeCompare(b.name||"","pt-BR")}[srt];
+ return r.sort(f)}
+function drawTools(){const t=$("tools"),q=$("sq");t.replaceChildren();q.replaceChildren();if(tab!=="movie")return;
+ const mk=(svg,on,fn)=>{const b=el("button","ib"+(on?" act":""));b.innerHTML=svg;b.onclick=fn;t.append(b)};
+ mk(ico('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'),showQ||!!flt.q,()=>{showQ=!showQ;if(!showQ)flt.q="";drawCat()});
+ mk(ico('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'),flt.year!=="all"||flt.votes!=="all",()=>openModal("f"));
+ mk(ico('<path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/>'),srt!=="votes_desc",()=>openModal("s"));
+ if(showQ){const i=el("input","search");i.type="text";i.placeholder="Buscar filme…";i.value=flt.q;
+  i.oninput=()=>{flt.q=i.value;drawCat();const n=$("sq").querySelector("input");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}};q.append(i)}}
+function openModal(kind){const ov=el("div","ov");const close=()=>{ov.remove();drawCat()};ov.onclick=e=>{if(e.target===ov)close()};
+ const md=el("div","md"),hd=el("div","mh");hd.append(el("h3",null,kind==="f"?"Filtrar":"Ordenar"));
+ const x=el("button","ib","✕");x.onclick=close;hd.append(x);md.append(hd);
+ const all=nominees.filter(n=>n.cat==="movie"),cnt=tally("movie");
+ const paint=()=>{md.querySelectorAll(".mb").forEach(n=>n.remove());const b=el("div","mb");
+  if(kind==="f"){const yrs={};all.forEach(n=>{if(n.year)yrs[n.year]=(yrs[n.year]||0)+1});
+   const chips=(title,opts,get,set)=>{b.append(el("div","sec2",title));const w=el("div","chips");
+    opts.forEach(([v,l,c])=>{const k=el("button","chip"+(get()===v?" on":""),l);if(c!=null)k.append(el("small",null,String(c)));k.onclick=()=>{set(v);paint()};w.append(k)});b.append(w)};
+   const ys=Object.keys(yrs).sort((a,b)=>b-a);
+   if(ys.length)chips("Ano do filme",[["all","Todos"],...ys.map(y=>[y,y,yrs[y]])],()=>flt.year,v=>{flt.year=v});
+   chips("Votos",[["all","Todos"],["with","Com votos"],["without","Sem votos"]],()=>flt.votes,v=>{flt.votes=v});
+   const ft=el("div","foot"),lm=el("button","btn2","Limpar");lm.onclick=()=>{flt.year="all";flt.votes="all";paint()};
+   const n=applyFS(all,cnt).length,ok=el("button","add","Ver "+n+(n===1?" filme":" filmes"));ok.onclick=close;ft.append(lm,ok);b.append(ft)}
+  else{SORTS.forEach(([k,l])=>{const o=el("button","opt"+(srt===k?" on":""),l);if(srt===k)o.append(el("span",null,"✓"));o.onclick=()=>{srt=k;close()};b.append(o)})}
+  md.append(b)};
+ paint();ov.append(md);document.body.append(ov)}
+function render(){if(tab==="admin"&&!isAdmin)tab="home";drawNav();$("home").hidden=tab!=="home";$("cat").hidden=tab==="home"||tab==="admin"||tab==="cats";$("cats").hidden=tab!=="cats";$("adm").hidden=tab!=="admin";
+ if(tab==="home")drawHome();else if(tab==="cats")drawCats();else if(tab==="admin"){if(admCat+"|"+nominees.map(x=>x.id).join()+isAdmin!==admKey)drawAdm()}else drawCat()}
+
+async function load(){try{const r=await fetch("/api/nominees",isAdmin?{headers:{"x-admin-user":usr,"x-admin-password":pw}}:undefined);const j=await r.json();user=j.user||null;
+ nominees=j.nominees.map(x=>({...x,desc:x.descr,at:Date.parse(x.created_at)||0}));mine=j.mine||{};render()}
+ catch(e){$("list").replaceChildren(el("p","note","Não foi possível carregar os dados."))}}
+const needLogin=()=>{if(confirm("Para votar você precisa entrar com a Twitch. Entrar agora?"))location.href="/api/twitch/login"};
+async function castVote(id){if(!user)return needLogin();const k=tab,prev=mine[k];mine={...mine,[k]:id};render();
+ try{const r=await fetch("/api/vote",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({cat:k,nomineeId:id})});
+  if(r.status===401){mine[k]=prev;user=null;render();return needLogin()}
+  if(!r.ok)throw 0;await load()}
+ catch(e){mine[k]=prev;render();alert("Não foi possível registrar o voto.")}}
+$("lock").onclick=()=>go("admin");
+$("go").onclick=()=>go("cats");
+$("seeb").onclick=()=>$("board").scrollIntoView({behavior:"smooth"});
+(async()=>{render();if(/[?&]login=erro/.test(location.search)){history.replaceState(null,"","/");alert("Não foi possível entrar com a Twitch. Tente de novo.")}
+ try{const c=JSON.parse(sessionStorage.getItem("k4cred")||"null");if(c&&await adm({action:"check"},c[0],c[1])){usr=c[0];pw=c[1];isAdmin=true}}catch(e){}
+ await load();
+ setInterval(()=>{if(document.hidden||document.querySelector(".ov")||document.activeElement.tagName==="INPUT")return;load()},30000);
+})();
+</script>
+</body>
+</html>
